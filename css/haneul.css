@@ -1,0 +1,121 @@
+/* 하늘중앙교회 소개 페이지 (시안) · 고유 디자인: 새벽 하늘과 중심의 동심원
+   하늘: 교회 이름 / 중앙: "개발지역의 중심 센터 땅" 기도 / 열 개의 언어: 이주민 공동체 */
+:root{
+  --hanji:#F2F4F5; --hanji-2:#E6EBEE; --hanji-3:#D5DDE2;
+  --ink:#0F1A23; --ink-2:#33414D; --muted:#5E6C78; --faint:#94A1AC;
+  --night:#0B1621; --night-2:#122231; --on-night:#E8EEF3; --on-night-2:#9DB0C0;
+  --brass:#3B6C94; --brass-2:#A8C6DE; --dawn:#D9B46A;
+  --line:rgba(15,26,35,.13); --line-n:rgba(232,238,243,.15);
+}
+.nav.solid{background:rgba(242,244,245,.92)}
+.nav.dark{background:rgba(11,22,33,.84)}
+.brand .orb{width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;position:relative;flex:none;opacity:.92}
+.brand .orb::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid currentColor;opacity:.6}
+.brand .orb::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--dawn)}
+.brand .wordmark{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.04em;white-space:nowrap}
+.brand .wordmark em{font-style:normal;font-weight:400;opacity:.7;margin-left:8px;font-size:.78em}
+
+/* HERO: 사진 없이 새벽 하늘 */
+.hero.sky{background:linear-gradient(180deg,#071019 0%,#0D2133 34%,#21486A 62%,#6E8FA8 84%,#D9C8A6 100%)}
+.hero.sky::after{background:radial-gradient(120% 60% at 72% 108%,rgba(217,180,106,.38),rgba(217,180,106,0) 60%),linear-gradient(90deg,rgba(7,16,25,.55),rgba(7,16,25,0) 60%)}
+.rings{position:absolute;right:12%;top:46%;width:min(62vw,760px);aspect-ratio:1;transform:translate(50%,-50%);z-index:-1;pointer-events:none}
+.rings i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(232,238,243,.16)}
+.rings i:nth-child(2){inset:12%;border-color:rgba(232,238,243,.2)}
+.rings i:nth-child(3){inset:24%;border-color:rgba(232,238,243,.24)}
+.rings i:nth-child(4){inset:36%;border-color:rgba(232,238,243,.3)}
+.rings i:nth-child(5){inset:46%;border-color:rgba(217,180,106,.55)}
+.rings b{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--dawn);box-shadow:0 0 0 8px rgba(217,180,106,.14),0 0 60px 18px rgba(217,180,106,.35);animation:pulse 4.5s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(217,180,106,.08),0 0 80px 26px rgba(217,180,106,.42)}}
+.horizon{position:absolute;left:0;right:0;bottom:0;height:22%;z-index:-1;background:linear-gradient(180deg,rgba(11,22,33,0),rgba(11,22,33,.55))}
+.hero.sky .kicker{color:#CFE0EE}
+.hero.sky h1{font-weight:300}
+.hero.sky h1 .l2{display:block;color:#F3E3C1}
+
+/* 세로 새김 */
+.carve{position:absolute;right:var(--gut);top:clamp(96px,13vw,168px);writing-mode:vertical-rl;font-family:var(--serif);font-size:15px;letter-spacing:.7em;color:var(--brass-2);opacity:.6;border-top:1px solid currentColor;padding-top:12px}
+
+/* STORY 연표 */
+.story{position:relative}
+.tl{list-style:none;margin-top:56px;border-top:1px solid var(--line-n)}
+.tl li{display:grid;grid-template-columns:180px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line-n);align-items:baseline}
+.tl .y{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4vw,52px);line-height:1;color:var(--brass-2);letter-spacing:-.02em}
+.tl h3{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2vw,25px)}
+.tl p{margin-top:8px;color:var(--on-night-2);font-size:15.5px;max-width:40em}
+.dark .src{color:rgba(157,176,192,.75)}
+
+/* LAND */
+.land{background:var(--hanji)}
+.prayers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid var(--ink)}
+.pr{padding:28px 28px 30px 0;border-right:1px solid var(--line)}
+.pr+.pr{padding-left:28px}.pr:last-child{border-right:0}
+.pr .n{display:block;font-family:var(--serif);font-size:30px;color:var(--brass);margin-bottom:14px}
+.pr p{font-family:var(--serif);font-size:clamp(18px,1.6vw,21px);line-height:1.6}
+.land-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,4vw,64px);margin-top:64px;align-items:end}
+.land-grid img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.land-grid figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
+.facts .big{font-family:var(--serif);font-weight:300;font-size:clamp(52px,6vw,84px);line-height:1;letter-spacing:-.03em}
+.facts .big small{font-size:.32em;margin-left:6px;color:var(--brass)}
+.facts .lbl{font-size:13.5px;color:var(--muted);margin:8px 0 26px;letter-spacing:.06em}
+.facts .note{font-size:15px;color:var(--ink-2);border-left:2px solid var(--brass);padding-left:16px}
+
+/* THREE */
+.three{background:var(--hanji-2)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,32px);margin-top:52px}
+.trio article{background:#FAFBFB;padding:34px 30px 32px;border:1px solid var(--line);position:relative}
+.trio .ring{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--brass);position:relative;margin-bottom:24px}
+.trio .ring::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px solid var(--brass);opacity:.5}
+.trio article:nth-child(2) .ring{border-color:var(--dawn)}.trio article:nth-child(2) .ring::after{border-color:var(--dawn)}
+.trio h3{font-family:var(--serif);font-weight:500;font-size:24px}
+.trio ul{list-style:none;margin-top:16px}
+.trio li{font-size:15px;color:var(--ink-2);padding:9px 0;border-top:1px solid var(--line)}
+
+/* NATIONS */
+.nations{background:linear-gradient(180deg,#0B1621,#102538)}
+.langs{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:52px;border-top:1px solid var(--line-n);border-left:1px solid var(--line-n)}
+.langs li{padding:28px 18px 22px;border-right:1px solid var(--line-n);border-bottom:1px solid var(--line-n);min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
+.langs b{font-weight:400;font-size:clamp(20px,2vw,27px);line-height:1.25;color:#F3E3C1;font-family:"Noto Sans","Noto Sans Devanagari","Noto Sans Sinhala","Noto Sans Thai","Noto Sans Khmer","Noto Sans Myanmar",var(--sans)}
+.langs span{font-size:13px;color:var(--on-night-2);letter-spacing:.08em}
+.nat-photo{margin-top:48px;max-width:560px}
+.nat-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:saturate(.85)}
+.nat-photo figcaption{font-size:12.5px;color:var(--on-night-2);margin-top:10px}
+
+/* SHARP */
+.sharp{background:var(--hanji)}
+.grid2{display:grid;grid-template-columns:1.4fr .6fr;gap:clamp(32px,6vw,96px);align-items:center}
+.sharp p{margin-top:16px;color:var(--ink-2)}
+.stele{justify-self:center;writing-mode:vertical-rl;display:flex;gap:18px;align-items:flex-start;padding:34px 22px;border-left:1px solid var(--ink);border-right:1px solid var(--ink);font-family:var(--serif)}
+.stele span{font-size:clamp(30px,3vw,44px);letter-spacing:.4em}
+.stele small{font-size:12px;letter-spacing:.3em;color:var(--brass)}
+
+/* PULPIT */
+.pulpit{background:var(--hanji-2)}
+.pulpit-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,5vw,80px);margin-top:40px}
+.pulpit-grid p{color:var(--ink-2);margin-bottom:16px}
+.flow{list-style:none;border-top:1px solid var(--ink)}
+.flow li{display:grid;grid-template-columns:70px 1fr;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
+.flow b{font-family:var(--serif);font-weight:500;color:var(--brass);font-size:19px}
+
+/* EPILOGUE */
+.epi.sky-epi{background:linear-gradient(180deg,#0B1621,#17324A 70%,#3A5670);position:relative;overflow:hidden}
+.epi.sky-epi::after{display:none}
+.rings.small{right:50%;top:50%;width:min(80vw,640px);opacity:.7}
+.epi.sky-epi h2{font-weight:300;font-size:clamp(30px,4.4vw,60px)}
+.epi.sky-epi .sig{color:#F3E3C1;letter-spacing:.4em}
+
+@media (max-width:1023px){.carve{display:none}}
+@media (max-width:860px){
+  .prayers,.trio{grid-template-columns:1fr}
+  .pr,.pr+.pr{padding:22px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .land-grid,.grid2,.pulpit-grid{grid-template-columns:1fr}
+  .langs{grid-template-columns:repeat(2,1fr)}
+  .tl li{grid-template-columns:1fr;gap:10px}
+  .rings{right:50%;top:30%;width:120vw}
+  .stele{justify-self:start}
+}
+@media (max-width:760px){.brand .wordmark em{display:none}}
+
+.epi.sky-epi{text-align:center}
+.epi.sky-epi h2,.epi.sky-epi p{margin-left:auto;margin-right:auto}
+.epi.sky-epi h2 .ln{display:block}
+.epi.sky-epi p{max-width:32em}
+@media (max-width:560px){.epi.sky-epi h2{font-size:27px}}
