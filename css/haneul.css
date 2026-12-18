@@ -119,3 +119,70 @@
 .epi.sky-epi h2 .ln{display:block}
 .epi.sky-epi p{max-width:32em}
 @media (max-width:560px){.epi.sky-epi h2{font-size:27px}}
+
+/* 2026-12-18 검수 보강: 교회별 제목 글꼴(Hahmlet), 숫자 띠, 건축, 선교 영상, 설교 하이라이트 */
+:root{--serif:"MaruBuri","Noto Serif KR",serif}
+.hero.sky h1{font-weight:300;letter-spacing:-.035em}
+.h2{font-weight:400;letter-spacing:-.03em}
+.nums{background:var(--hanji);padding:0 0 clamp(72px,9vw,120px)}
+.nums ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
+.nums li{padding:28px 20px 6px 0;border-right:1px solid var(--line)}
+.nums li+li{padding-left:22px}.nums li:last-child{border-right:0}
+.nums b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.2vw,62px);line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.nums b i{font-style:normal;font-size:.36em;color:var(--brass);margin-left:4px;letter-spacing:0}
+.nums span{display:block;margin-top:14px;font-size:15px;font-weight:600;color:var(--ink)}
+.nums small{display:block;margin-top:4px;font-size:13px;color:var(--muted);line-height:1.5}
+.story-photo{margin-top:56px;max-width:600px}
+.story-photo img{width:100%;aspect-ratio:600/316;object-fit:cover;filter:saturate(.85)}
+.story-photo figcaption{font-size:13px;color:var(--on-night-2);margin-top:10px;line-height:1.6}
+.arch{background:linear-gradient(180deg,#0B1621,#0F2030)}
+.arch-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(14px,1.8vw,24px);row-gap:clamp(26px,3vw,40px);margin-top:52px;align-items:start}
+.arch-grid figure{margin:0}
+.arch-grid img{width:100%;height:auto;object-fit:cover;display:block}
+.arch-grid .a1{grid-column:span 8}.arch-grid .a1 img{aspect-ratio:3/2}
+.arch-grid .a2{grid-column:span 4}.arch-grid .a2 img{aspect-ratio:3/4.1}
+.arch-grid .a3{grid-column:span 6}.arch-grid .a3 img{aspect-ratio:600/316}
+.arch-grid .a4{grid-column:span 6}.arch-grid .a4 img{aspect-ratio:600/316}
+.arch-grid figcaption{font-size:13px;color:var(--on-night-2);margin-top:9px}
+.hc{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);margin-top:48px;align-items:center;background:#FAFBFB;border:1px solid var(--line);padding:clamp(14px,1.6vw,20px)}
+.hc h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,32px);margin:10px 0 12px}
+.hc p{font-size:15.5px;color:var(--ink-2)}
+.hc .meta{font-size:13px;color:var(--muted);margin-top:10px}
+.vid{position:relative;display:block}
+.vid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(11,22,33,.62);border:1px solid rgba(255,255,255,.6)}
+.play::after{content:"";position:absolute;left:23px;top:18px;border-left:15px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.hl{margin-top:64px;border-top:1px solid var(--ink);padding-top:26px}
+.hl-t{font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--brass)}
+.hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:20px}
+.hl-grid a{text-decoration:none;color:inherit}
+.hl-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--line)}
+.hl-grid b{display:block;margin-top:12px;font-family:var(--serif);font-weight:500;font-size:18px}
+.hl-grid span{font-size:13px;color:var(--muted)}
+.hl-n{margin-top:22px;font-size:15.5px;color:var(--ink-2);max-width:44em}
+@media (max-width:860px){
+  .nums ul{grid-template-columns:repeat(2,1fr)}
+  .nums li,.nums li+li{padding:22px 14px 16px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .nums li:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+  .nums li:last-child{grid-column:1/-1;border-left:0;padding-left:0}
+  .arch-grid .a1,.arch-grid .a2,.arch-grid .a3,.arch-grid .a4{grid-column:1/-1}
+  .arch-grid .a2 img{aspect-ratio:4/5}
+  .hc,.hl-grid{grid-template-columns:1fr}
+  .hl-grid{gap:22px}
+}
+@media (max-width:760px){
+  .hero .kicker{font-size:12px;letter-spacing:.06em}
+  .stele{padding:26px 16px;gap:12px}
+  .stele span{font-size:30px;letter-spacing:.3em}
+  .stele small{font-size:12px;letter-spacing:.18em}
+}
+.scroll{font-size:12px}
+@media (max-width:860px){.hl-grid{grid-template-columns:repeat(3,1fr);gap:10px}.hl-grid b{font-size:14px;margin-top:8px;line-height:1.4}.hl-grid span{font-size:12px}}
+
+/* 2차 검수(2026-12-18): 첫 화면에 정림건축 원본 사진(2480px → 1600px) + 제목 글꼴 마루부리(유성·논산·남선교회 Hahmlet과 구별) */
+.hero.sky.photo{background:#0B1621}
+.hero.sky.photo .bg img{filter:saturate(.9) brightness(.92);transform:none;animation:none;object-position:38% 40%}
+.hero.sky.photo .rings{display:none}
+.hero.sky.photo::after{background:linear-gradient(180deg,rgba(7,16,25,.5) 0%,rgba(7,16,25,0) 24%,rgba(7,16,25,.1) 50%,rgba(7,16,25,.86) 100%),linear-gradient(90deg,rgba(7,16,25,.6) 0%,rgba(7,16,25,.15) 50%,rgba(7,16,25,0) 72%)}
+.hero.sky.photo .credit{position:absolute;right:var(--gut);top:calc(68px + 18px);font-size:12px;color:rgba(255,255,255,.62)}
+@media (max-width:760px){.hero.sky.photo .bg img{object-position:30% 45%}.hero.sky.photo .credit{top:auto;bottom:8px;right:16px;font-size:12px}}
