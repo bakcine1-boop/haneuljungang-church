@@ -61,45 +61,45 @@
     }
   }
 
-  /* 퀴즈: 이 페이지에 적힌 사실에서 낸 다섯 문제 */
-  const Q = [
-    { q: '1999년, 교회의 이주민 예배는 어떤 말로 시작했을까요?', o: ['네팔어', '영어', '중국어'], a: 1, w: '필리핀인 따발로 목사가 영어예배를 인도했습니다. 나라마다 말이 달라 공통어인 영어로 시작했다고 동아일보(2011)는 전합니다.' },
-    { q: '교회 터를 놓고 유영완 목사와 성도들이 3년 동안 새벽기도 뒤 오른 산은?', o: ['광덕산', '흑성산', '태조산'], a: 2, w: '태조산입니다. 고려 태조 왕건의 이야기가 남은 천안의 산이라고 유 목사는 인터뷰에서 설명했습니다.' },
-    { q: '지금의 이름 ‘하늘중앙교회’는 어떻게 정했을까요?', o: ['성도 공모', '교단 결정', '건축가 제안'], a: 0, w: '성도 공모에서 90% 넘는 지지를 받은 이름입니다(가스펠투데이 인터뷰).' },
-    { q: '교육관 1층 홀에 이름이 남은, 유관순 열사의 스승이자 양어머니였던 선교사는?', o: ['사애리시(엘리스 샤프)', '스크랜턴', '아펜젤러'], a: 0, w: '사애리시, 영어 이름 엘리스 샤프 선교사입니다. 교회는 그의 소장품을 홀에 전시합니다.' },
-    { q: '매월 첫 주, 열 개 공동체와 한국인 성도가 함께 드리는 예배는?', o: ['송구영신예배', '성만찬예배', '추수감사예배'], a: 1, w: '성만찬예배입니다. 각자의 말로 예배하던 공동체가 한 상에 모입니다(기독교타임즈 2026).' }
-  ];
-  const qz = $('#quiz');
-  if (qz) {
-    let i = 0, score = 0;
-    const qt = $('.qt', qz), opts = $('.opts', qz), fb = $('.fb', qz), nx = $('.nx', qz), cnt = $('.cnt', qz), bars = $('.bar', qz);
-    bars.innerHTML = Q.map(() => '<i></i>').join('');
-    const render = () => {
-      if (i >= Q.length) {
-        qt.textContent = `다섯 문제 중 ${score}문제를 맞혔습니다.`;
-        opts.innerHTML = ''; fb.textContent = '교회의 120년은 이렇게 한 문장씩 다음 세대에게 건너갑니다. 다시 풀어 보려면 아래 단추를 누르세요.';
-        nx.textContent = '처음부터'; nx.disabled = false; cnt.textContent = '끝'; return;
-      }
-      const it = Q[i];
-      cnt.textContent = `${i + 1} / ${Q.length}`;
-      $$('i', bars).forEach((b, k) => b.classList.toggle('on', k <= i));
-      qt.textContent = it.q; fb.textContent = '';
-      nx.disabled = true; nx.textContent = i === Q.length - 1 ? '결과 보기' : '다음 문제';
-      opts.innerHTML = '';
-      it.o.forEach((t, k) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'o'; b.textContent = t;
-        b.addEventListener('click', () => {
-          if (!nx.disabled) return;
-          const ok = k === it.a; if (ok) score++;
-          b.classList.add(ok ? 'ok' : 'no');
-          if (!ok) opts.children[it.a].classList.add('ok');
-          fb.textContent = (ok ? '맞았습니다. ' : '아쉽습니다. ') + it.w;
-          nx.disabled = false;
-        });
-        opts.appendChild(b);
-      });
+  /* 연도와 장면 짝 맞추기: 연도를 누르고 그해의 일을 고른다 (저장·전송 없음) */
+  const pair = $('#pair');
+  if (pair) {
+    const P = [
+      ['1906', '교단 주소록에 적힌 창립(5월 4일)'],
+      ['1963', '천안읍이 시가 된 뒤 ‘천안중앙교회’로'],
+      ['1999', '이주민을 위한 영어예배를 열다'],
+      ['2006', '백석동으로 옮겨 ‘하늘중앙교회’로'],
+      ['2012', '치앙마이 하늘미션센터 봉헌'],
+      ['2020', '유아부터 청년까지의 문화교육관 봉헌']
+    ];
+    const ys = $('.pair-y', pair), es = $('.pair-e', pair), msg = $('#pairMsg'), line = $('#pairLine'), re = $('#pairRe');
+    let pick = null, done = 0, tries = 0;
+    const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+    const build = () => {
+      pick = null; done = 0; tries = 0; line.hidden = true; re.hidden = true; msg.textContent = '';
+      ys.innerHTML = P.map((p, k) => `<li><button type="button" data-k="${k}">${p[0]}</button></li>`).join('');
+      es.innerHTML = shuffle(P.map((p, k) => [k, p[1]])).map(([k, t]) => `<li><button type="button" data-k="${k}">${t}</button></li>`).join('');
+      $$('button', ys).forEach(b => b.addEventListener('click', () => {
+        if (b.classList.contains('ok')) return;
+        $$('button', ys).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); pick = b;
+        msg.textContent = `${b.textContent}년에는 무슨 일이 있었을까요?`;
+      }));
+      $$('button', es).forEach(b => b.addEventListener('click', () => {
+        if (b.classList.contains('ok')) return;
+        if (!pick) { msg.textContent = '먼저 왼쪽에서 연도를 고르세요.'; return; }
+        tries++;
+        if (b.dataset.k === pick.dataset.k) {
+          b.classList.add('ok'); pick.classList.add('ok'); pick.classList.remove('sel');
+          b.dataset.y = pick.textContent; done++; pick = null;
+          msg.textContent = done < P.length ? `맞았습니다. ${P.length - done}쌍 남았습니다.` : `여섯 쌍을 ${tries}번 만에 모두 맞췄습니다.`;
+          if (done === P.length) { line.hidden = false; re.hidden = false; }
+        } else {
+          b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 700);
+          msg.textContent = '그해의 일이 아니에요. 다른 장면을 골라 보세요.';
+        }
+      }));
     };
-    nx.addEventListener('click', () => { if (i >= Q.length) { i = 0; score = 0; } else i++; render(); });
-    render();
+    re.addEventListener('click', build);
+    build();
   }
 })();

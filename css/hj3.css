@@ -1,3 +1,5 @@
+@font-face{font-family:'MaruBuri';src:url('../fonts/MaruBuri-Regular-sub.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'MaruBuri';src:url('../fonts/MaruBuri-Light-sub.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
 /* 하늘중앙교회 디지털 역사관 (시안) · 3차 재설계 2026-12-18
    모티프: 하늘(새벽 남색과 금빛) · 중앙(동심원, 가운데 축) · 열 개의 언어
    공통 style.css에 기대지 않는 교회 전용 스타일 */
@@ -7,7 +9,7 @@
   --night:#0B1621; --night-2:#112130; --night-3:#18293A; --on:#E9EEF2; --on-2:#A7B6C3; --on-3:#73879A;
   --sky:#3B6C94; --sky-2:#A9C5DC; --dawn:#D9B46A; --dawn-2:#F1DFB8;
   --line:rgba(16,27,36,.14); --line-n:rgba(233,238,242,.14);
-  --serif:'MaruBuri','Noto Serif KR',serif; --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;
+  --serif:'MaruBuri','Apple SD Gothic Neo',serif; --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;
   --gut:clamp(20px,5vw,72px); --max:1240px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -357,4 +359,48 @@ footer p+p{margin-top:12px}
   .dot{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:12px}
   .dot.on{width:36px;height:36px;margin:-18px 0 0 -18px}
   .plate .big{font-size:56px}
+}
+
+/* ===== 5차 2026-12-19: 마루부리 자체 호스팅 · 세 개의 이름 · 짝 맞추기 · 꼬리말 ===== */
+.h2,.scene h3,.pro blockquote,.nums b,.names li,.wordmark,.sheet a,.flist .yr,.quiz .qt{font-synthesis:none}
+.scene .nm{font-size:14px;letter-spacing:.06em;color:var(--on-2);display:flex;align-items:center;gap:12px}
+.scene .nm span{font-family:var(--serif);font-size:15px;letter-spacing:.12em;color:var(--dawn);border:1px solid rgba(217,180,106,.45);border-radius:999px;padding:3px 12px}
+.scene .pic.portrait-old{display:flex;flex-direction:column;align-items:flex-start}
+.scene .pic.portrait-old .ph{aspect-ratio:auto;width:min(100%,300px)}
+.scene .pic.portrait-old img{width:100%;height:auto;display:block;filter:sepia(.18) contrast(1.02)}
+.scene .pic.portrait-old figcaption{max-width:440px}
+.wait-line{margin-top:26px;font-family:var(--serif);font-size:16px;color:var(--sky)}
+.nat-row.solo{grid-template-columns:minmax(0,1fr);max-width:860px}
+/* 짝 맞추기 */
+.pair{border-top:1px solid var(--ink);padding-top:26px}
+.pair-how{font-size:16px;color:var(--ink-2);max-width:44em}
+.pair-cols{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(18px,3vw,48px);margin-top:24px}
+.pair ol{list-style:none;display:grid;gap:10px}
+.pair button{font:inherit;width:100%;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);color:var(--ink);padding:14px 18px;transition:border-color .2s,background .2s}
+.pair-y button{font-family:var(--serif);font-size:24px;letter-spacing:.02em;padding:10px 18px}
+.pair-e button{font-size:16px}
+.pair button:hover{border-color:var(--sky)}
+.pair button.sel{border-color:var(--ink);background:var(--paper-3,#E6EAEC)}
+.pair button.ok{background:#EAF0F4;border-color:var(--sky);color:var(--sky);cursor:default}
+.pair-e button.ok::before{content:attr(data-y) "  ";font-family:var(--serif);color:var(--ink)}
+.pair button.no{border-color:#B57461;background:#F6ECE8}
+.pair-msg{min-height:1.8em;margin-top:18px;font-size:15.5px;color:var(--ink-2)}
+.pair-line{display:flex;align-items:center;gap:12px;margin-top:14px;font-family:var(--serif);font-size:clamp(17px,1.8vw,22px);color:var(--ink);flex-wrap:wrap}
+.pair-line i{flex:1;min-width:24px;height:1px;background:var(--dawn)}
+.pair-re{width:auto!important;margin-top:16px;font-size:14px!important;padding:10px 18px!important}
+/* 꼬리말 */
+footer.hj-colo{background:#071019;color:var(--on-2);padding:68px 0 64px;font-size:14px}
+.colo-g{display:grid;grid-template-columns:120px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.colo-mark{font-family:var(--serif);font-size:26px;line-height:1.4;letter-spacing:.2em;color:var(--dawn);border-left:1px solid var(--dawn);padding-left:16px}
+.colo-lead{font-size:15px;line-height:1.85;color:var(--on);max-width:52em}
+.colo-links{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px}
+.colo-links a{color:var(--on-2);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
+.colo-small{margin-top:18px;font-size:13px;color:var(--on-3);max-width:56em}
+@media (max-width:760px){
+  .pair-cols{grid-template-columns:96px minmax(0,1fr);gap:10px}
+  .pair-y button{font-size:19px;padding:10px 10px}
+  .pair-e button{font-size:14px;padding:11px 12px}
+  .colo-g{grid-template-columns:1fr}
+  .colo-mark{font-size:20px}
+  .scene .pic.portrait-old .ph{width:min(70%,260px)}
 }
